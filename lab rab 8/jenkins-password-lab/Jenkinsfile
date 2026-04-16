@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Install & Run') {
+            steps {
+                dir('D:\\Андрей\\университет\\3 курс\\5 семестр\\инструменты поддержки промышленной разработки программного обеспечения\\практический блок\\готовые лабы\\lab rab 8\\jenkins-password-lab') {     // ← путь к твоему проекту
+                    bat 'npm install'
+                    bat 'npm test'
+                    bat 'node app.js'
+                }
+            }
+        }
+    }
+
+    post {
+        always { echo 'Сборка завершена' }
+        success { echo 'Успех!' }
+        failure { echo 'Ошибка! Проверьте код или тесты' }
+    }
+}

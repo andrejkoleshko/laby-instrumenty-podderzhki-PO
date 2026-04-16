@@ -1,0 +1,92 @@
+openapi: 3.0.0
+info:
+  title: API для управления задачами (To-Do API)
+  description: Простое REST API для работы со списком задач
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Локальный сервер разработки
+
+paths:
+  /tasks:
+    get:
+      summary: Получить список всех задач
+      description: Возвращает массив задач
+      responses:
+        '200':
+          description: Список задач успешно получен
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+
+    post:
+      summary: Создать новую задачу
+      description: Добавляет новую задачу в список
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTask'
+      responses:
+        '201':
+          description: Задача успешно создана
+
+  /tasks/{id}:
+    get:
+      summary: Получить задачу по ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Задача найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '404':
+          description: Задача не найдена
+
+    delete:
+      summary: Удалить задачу по ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Задача удалена
+        '404':
+          description: Задача не найдена
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: "Купить продукты"
+        completed:
+          type: boolean
+          example: false
+
+    NewTask:
+      type: object
+      properties:
+        title:
+          type: string
+          example: "Выучить OpenAPI"
